@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f3f7" />
+    <title>Form — SAPS training</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Form home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>form<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <div class="date-chip"><span class="live-dot"></span><span id="today-label">TODAY</span></div>
+          <button class="avatar" aria-label="Your training profile">E</button>
+        </div>
+      </header>
+
+      <section class="dashboard" aria-label="Training dashboard">
+        <aside class="sidebar">
+          <div class="eyebrow">YOUR TRAINING PLAN</div>
+          <h1>Built one<br />rep at a time<span class="period">.</span></h1>
+          <p class="intro">A steady rhythm for stronger days and a SAPS-ready you.</p>
+
+          <section class="week-panel" aria-label="This week's schedule">
+            <div class="panel-heading"><span>YOUR RHYTHM</span><span class="week-note">EVERY OTHER DAY</span></div>
+            <div class="week-strip" id="week-strip"></div>
+            <div class="week-legend"><span><i class="legend-work"></i>Training</span><span><i class="legend-rest"></i>Recovery</span></div>
+          </section>
+
+          <div class="coach-note">
+            <span class="sparkle">✳</span>
+            <div><strong>Progress, not perfection.</strong><p>Keep every rep clean. Your consistency does the heavy lifting.</p></div>
+          </div>
+          <div class="sidebar-foot"><span>PLAN STARTED</span><strong>MON, 21 DEC</strong></div>
+        </aside>
+
+        <section class="workout-area" aria-label="Today's workout">
+          <div class="session-head">
+            <div>
+              <div class="eyebrow" id="session-date">MONDAY · TRAINING DAY</div>
+              <h2 id="session-title">Show up for yourself.</h2>
+            </div>
+            <div class="session-badge"><span class="badge-icon">↗</span><span id="session-count">01 <small>/ 02</small></span></div>
+          </div>
+
+          <div class="session-switch" role="tablist" aria-label="Choose workout session">
+            <button class="session-tab active" id="morning-tab" role="tab" aria-selected="true" data-session="morning"><span class="tab-icon">☼</span><span><b>Morning</b><small>Core &amp; control</small></span><span class="tab-check" id="morning-check"></span></button>
+            <button class="session-tab" id="afternoon-tab" role="tab" aria-selected="false" data-session="afternoon"><span class="tab-icon">◒</span><span><b>Afternoon</b><small>SAPS fitness</small></span><span class="tab-check" id="afternoon-check"></span></button>
+          </div>
+
+          <article class="exercise-card" id="exercise-card" aria-live="polite">
+            <div class="card-topline"><span class="exercise-category" id="exercise-category">CORE · STABILITY</span><span class="exercise-index" id="exercise-index">01 — 05</span></div>
+            <div class="exercise-copy"><div class="exercise-art" id="exercise-art" aria-hidden="true">▰</div><h3 id="exercise-name">Plank</h3><p id="exercise-hint">Brace your core. Keep a straight line from shoulders to heels.</p></div>
+            <div class="prescription"><div><span class="prescription-label" id="prescription-label">HOLD</span><strong id="prescription-value">30 <small>SEC</small></strong></div><div class="set-counter"><span class="prescription-label">SET</span><strong id="set-value">01 <small>/ 03</small></strong></div></div>
+            <div class="set-track" id="set-track" aria-label="Set progress"></div>
+            <div class="card-actions"><button class="primary-button" id="complete-button"><span id="button-label">Start 30 sec hold</span><span class="button-arrow">↗</span></button><button class="skip-button" id="skip-button">Skip exercise</button></div>
+            <div class="timer-line" id="timer-line" aria-live="polite"></div>
+          </article>
+
+          <div class="workout-footer"><span><i class="footer-pulse"></i><span id="footer-status">Your first move is the hardest. You’ve got this.</span></span><button id="reset-button" class="reset-button" title="Restart this session">↺ <span>Restart</span></button></div>
+        </section>
+      </section>
+
+      <footer class="bottom-bar"><span>FORM <b>·</b> SAPS PREP</span><span>MOVE WITH PURPOSE <i>✳</i></span></footer>
+      <div class="toast" id="toast" role="status"></div>
+    </main>
+  </body>
+</html>
