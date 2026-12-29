@@ -1,146 +1,407 @@
-const START_DATE = new Date(2026, 11, 21);
-const sessions = {
-  morning: [
-    { name: 'Plank', category: 'CORE · STABILITY', art: '▰', hint: 'Brace your core. Keep a straight line from shoulders to heels.', label: 'HOLD', value: 30, unit: 'SEC', sets: 3, timed: true },
-    { name: 'Reverse crunch', category: 'CORE · CONTROL', art: '⌁', hint: 'Curl your hips up gently; lower slowly without swinging.', label: 'REPS', value: 12, unit: 'REPS', sets: 3 },
-    { name: 'Mountain climbers', category: 'CORE · CONDITIONING', art: '↗', hint: 'Keep shoulders over wrists and alternate knees with control.', label: 'REPS', value: 20, unit: 'TOTAL', sets: 3 },
-    { name: 'Dead bugs', category: 'CORE · COORDINATION', art: '✳', hint: 'Keep your lower back gently pressed down. Ten per side.', label: 'REPS', value: '10 / side', unit: '', sets: 3 },
-    { name: 'Bicycle crunches', category: 'CORE · ENDURANCE', art: '⤺', hint: 'Rotate through your ribs and keep the movement smooth.', label: 'REPS', value: 20, unit: 'TOTAL', sets: 2 }
-  ],
-  afternoon: [
-    { name: 'Push-ups', category: 'SAPS · UPPER BODY', art: '↟', hint: 'Use a full, comfortable range. Stop while your form is still strong.', label: 'ROUNDS', value: 'QUALITY', unit: 'REPS', sets: 3 },
-    { name: 'Sit-ups', category: 'SAPS · CORE TEST', art: '↻', hint: 'Practice at a steady test pace. Keep each rep controlled.', label: 'ROUNDS', value: 'TEST PACE', unit: '', sets: 3 },
-    { name: 'Chin-up builder', category: 'SAPS · PULL STRENGTH', art: '↑', hint: 'Build toward your first chin over the bar: assisted reps, slow lowers, or hangs.', label: 'ROUNDS', value: '3–5 REPS', unit: 'OR 10 SEC HANG', sets: 3 },
-    { name: '20 m beep test', category: 'SAPS · SHUTTLE RUN', art: '⇄', hint: 'Turn smoothly at each line. Keep a little in reserve for the final shuttles.', label: 'TARGET', value: '35', unit: 'SHUTTLES', sets: 1 },
-    { name: 'Punching bag run', category: 'SAPS · SPEED', art: '➜', hint: 'Run 30 metres with quick, relaxed steps. Aim for ten seconds.', label: 'TARGET', value: '10', unit: 'SEC / 30 M', sets: 3 },
-    { name: 'Easy cooldown', category: 'RECOVERY · MOBILITY', art: '〜', hint: 'Walk until your breathing settles, then loosen your shoulders and hips.', label: 'TIME', value: '3–5', unit: 'MIN', sets: 1 }
-  ]
-};
+const workouts = [
+    {
+        title: "Chest & Back",
+        exercises: [
+            {
+                name: "Standard Push-ups",
+                category: "CHEST",
+                description: "Keep your body straight, hands slightly wider than your shoulders and lower your chest towards the floor.",
+                sets: "2",
+                reps: "8–12",
+                rest: "60 sec"
+            },
+            {
+                name: "Wide Push-ups",
+                category: "CHEST",
+                description: "Place your hands wider than shoulder width. Lower yourself slowly while keeping your core tight.",
+                sets: "2",
+                reps: "8–12",
+                rest: "60 sec"
+            },
+            {
+                name: "Diamond Push-ups",
+                category: "CHEST",
+                description: "Bring your hands close together beneath your chest. Keep your elbows controlled as you lower yourself.",
+                sets: "2",
+                reps: "6–10",
+                rest: "60 sec"
+            },
+            {
+                name: "Archer Push-ups",
+                category: "CHEST",
+                description: "Shift your weight towards one arm while the opposite arm extends sideways. Alternate sides.",
+                sets: "2",
+                reps: "5–8 each",
+                rest: "60 sec"
+            },
+            {
+                name: "Pseudo Planche Push-ups",
+                category: "CHEST",
+                description: "Place your hands near your waist and lean your shoulders slightly forward. Bend your elbows and push back up. Use a small forward lean initially.",
+                sets: "2",
+                reps: "5–8",
+                rest: "90 sec"
+            },
+            {
+                name: "Pull-ups",
+                category: "BACK",
+                description: "Use an overhand grip. Pull your chest towards the bar, then lower yourself under control.",
+                sets: "3",
+                reps: "1–2",
+                rest: "90 sec"
+            },
+            {
+                name: "Chin-ups",
+                category: "BACK",
+                description: "Use an underhand grip. Pull yourself upwards while keeping your elbows close to your body.",
+                sets: "2",
+                reps: "1–2",
+                rest: "90 sec"
+            },
+            {
+                name: "Prone Y Raises",
+                category: "BACK",
+                description: "Lie face down with your arms extended in a Y position. Lift your arms off the floor, squeeze your upper back and lower slowly.",
+                sets: "2",
+                reps: "12–15",
+                rest: "45 sec"
+            },
+            {
+                name: "Prone T Raises",
+                category: "BACK",
+                description: "Lie face down with arms extended sideways. Raise your arms while squeezing your shoulder blades together.",
+                sets: "2",
+                reps: "12–15",
+                rest: "45 sec"
+            },
+            {
+                name: "Superman Raises",
+                category: "BACK",
+                description: "Lie face down and gently lift your arms and legs. Hold briefly, then lower under control.",
+                sets: "2",
+                reps: "10–12",
+                rest: "45 sec"
+            }
+        ]
+    },
 
-const el = (id) => document.getElementById(id);
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-const dayOffset = Math.floor((today - START_DATE) / 86400000);
-const isTrainingDay = dayOffset >= 0 ? dayOffset % 2 === 0 : Math.abs(dayOffset) % 2 === 0;
-let selectedSession = 'morning';
-let index = 0;
-let set = 0;
-let timer = null;
-let secondsLeft = 0;
-const storageKey = `form-plan-${today.toISOString().slice(0, 10)}`;
-let progress = JSON.parse(localStorage.getItem(storageKey) || '{"morning":null,"afternoon":null}');
+    {
+        title: "Biceps & Triceps",
+        exercises: [
+            {
+                name: "Chin-ups",
+                category: "BICEPS",
+                description: "Use an underhand grip and pull yourself towards the bar. Focus on controlled movement.",
+                sets: "3",
+                reps: "1–2",
+                rest: "90 sec"
+            },
+            {
+                name: "Close-Grip Chin-ups",
+                category: "BICEPS",
+                description: "Bring your hands closer together using an underhand grip. Pull upwards without swinging.",
+                sets: "2",
+                reps: "1–2",
+                rest: "90 sec"
+            },
+            {
+                name: "Commando Pull-ups",
+                category: "BICEPS",
+                description: "Grip the bar with hands close together, one in front of the other. Pull your head towards one side of the bar and alternate sides.",
+                sets: "2",
+                reps: "2–4 total",
+                rest: "90 sec"
+            },
+            {
+                name: "Towel Biceps Curls",
+                category: "BICEPS",
+                description: "Stand on the middle of a towel and hold both ends. Curl upwards while your feet provide resistance.",
+                sets: "2",
+                reps: "10–12",
+                rest: "60 sec"
+            },
+            {
+                name: "Self-Resisted Curls",
+                category: "BICEPS",
+                description: "Use one hand to resist the opposite arm as you perform a slow biceps curl. Switch arms.",
+                sets: "2",
+                reps: "10 each",
+                rest: "45 sec"
+            },
+            {
+                name: "Diamond Push-ups",
+                category: "TRICEPS",
+                description: "Keep your hands close together and elbows controlled. Push through your palms.",
+                sets: "2",
+                reps: "6–10",
+                rest: "60 sec"
+            },
+            {
+                name: "Sphinx Push-ups",
+                category: "TRICEPS",
+                description: "Start on your forearms with elbows beneath your shoulders. Push through your hands until your arms straighten.",
+                sets: "2",
+                reps: "8–12",
+                rest: "60 sec"
+            },
+            {
+                name: "Bodyweight Triceps Extensions",
+                category: "TRICEPS",
+                description: "Kneel facing a wall. Place your hands against it and bend your elbows to bring your forearms towards the wall. Push away.",
+                sets: "2",
+                reps: "10–12",
+                rest: "60 sec"
+            },
+            {
+                name: "Close-Grip Push-ups",
+                category: "TRICEPS",
+                description: "Keep your hands approximately shoulder-width apart. Lower your chest while keeping your elbows close to your body.",
+                sets: "2",
+                reps: "8–12",
+                rest: "60 sec"
+            },
+            {
+                name: "Reverse Plank",
+                category: "TRICEPS",
+                description: "Sit with your hands behind you, fingers pointing towards your feet. Lift your hips and hold while keeping your body straight.",
+                sets: "2",
+                reps: "20–30 sec",
+                rest: "60 sec"
+            }
+        ]
+    },
 
-function save() {
-  const existing = progress[selectedSession] || { index: 0, set: 0, done: false };
-  progress[selectedSession] = { ...existing, index, set, done: existing.done };
-  localStorage.setItem(storageKey, JSON.stringify(progress));
+    {
+        title: "Shoulders & Legs",
+        exercises: [
+            {
+                name: "Pike Push-ups",
+                category: "SHOULDERS",
+                description: "Start in an inverted V position. Bend your elbows and lower your head towards the floor, then push back up.",
+                sets: "2",
+                reps: "6–10",
+                rest: "90 sec"
+            },
+            {
+                name: "Pike Shoulder Taps",
+                category: "SHOULDERS",
+                description: "Hold a pike position and lift one hand to tap the opposite shoulder. Alternate sides.",
+                sets: "2",
+                reps: "10 total",
+                rest: "60 sec"
+            },
+            {
+                name: "Prone Y Raises",
+                category: "SHOULDERS",
+                description: "Lie face down with arms extended in a Y shape. Raise your arms while keeping your shoulders controlled.",
+                sets: "2",
+                reps: "12–15",
+                rest: "45 sec"
+            },
+            {
+                name: "Prone W Raises",
+                category: "SHOULDERS",
+                description: "Lie face down with elbows bent into a W shape. Lift your arms and squeeze your shoulder blades.",
+                sets: "2",
+                reps: "12–15",
+                rest: "45 sec"
+            },
+            {
+                name: "Wall Handstand Hold",
+                category: "SHOULDERS",
+                description: "Only if comfortable and able: kick up against a clear wall and hold a controlled position. Otherwise perform a pike hold.",
+                sets: "2",
+                reps: "15–20 sec",
+                rest: "90 sec"
+            },
+            {
+                name: "Bodyweight Squats",
+                category: "LEGS",
+                description: "Stand shoulder-width apart. Lower your hips while keeping your heels on the floor, then stand up.",
+                sets: "2",
+                reps: "15",
+                rest: "60 sec"
+            },
+            {
+                name: "Reverse Lunges",
+                category: "LEGS",
+                description: "Step backwards into a lunge. Lower your back knee towards the floor and return to standing.",
+                sets: "2",
+                reps: "10 each",
+                rest: "60 sec"
+            },
+            {
+                name: "Glute Bridges",
+                category: "LEGS",
+                description: "Lie on your back with knees bent. Drive through your heels and raise your hips.",
+                sets: "2",
+                reps: "15",
+                rest: "45 sec"
+            },
+            {
+                name: "Calf Raises",
+                category: "LEGS",
+                description: "Stand upright and push through the balls of your feet. Raise your heels and lower slowly.",
+                sets: "2",
+                reps: "15–20",
+                rest: "45 sec"
+            },
+            {
+                name: "Bulgarian Split Squat",
+                category: "LEGS",
+                description: "Place your rear foot on a stable, low surface. Lower into a split squat while maintaining balance. Use regular split squats if no suitable support is available.",
+                sets: "2",
+                reps: "8 each",
+                rest: "60 sec"
+            }
+        ]
+    }
+];
+
+const storageKey = "formWorkoutProgress";
+
+function loadProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+
+        if (
+            saved &&
+            Number.isInteger(saved.day) &&
+            saved.day >= 0 &&
+            Array.isArray(saved.completed)
+        ) {
+            return saved;
+        }
+    } catch (error) {
+        console.warn("Could not load workout progress.");
+    }
+
+    return {
+        day: 0,
+        completed: []
+    };
 }
-function loadSession(key) {
-  selectedSession = key;
-  const saved = progress[key];
-  index = saved?.done ? sessions[key].length : (saved?.index || 0);
-  set = saved?.set || 0;
-  document.querySelectorAll('.session-tab').forEach((tab) => {
-    const active = tab.dataset.session === key;
-    tab.classList.toggle('active', active);
-    tab.setAttribute('aria-selected', String(active));
-  });
-  render();
+
+let progress = loadProgress();
+
+const dayLabel = document.getElementById("dayLabel");
+const dayCounter = document.getElementById("dayCounter");
+const workoutTitle = document.getElementById("workoutTitle");
+
+const progressText = document.getElementById("progressText");
+const progressPercent = document.getElementById("progressPercent");
+const progressFill = document.getElementById("progressFill");
+
+const exerciseCard = document.getElementById("exerciseCard");
+const restCard = document.getElementById("restCard");
+const finishedCard = document.getElementById("finishedCard");
+
+const completeButton = document.getElementById("completeButton");
+const restButton = document.getElementById("restButton");
+const nextDayButton = document.getElementById("nextDayButton");
+
+const exerciseName = document.getElementById("exerciseName");
+const exerciseDescription = document.getElementById("exerciseDescription");
+const exerciseCategory = document.getElementById("exerciseCategory");
+const exerciseNumber = document.getElementById("exerciseNumber");
+
+const exerciseSets = document.getElementById("exerciseSets");
+const exerciseReps = document.getElementById("exerciseReps");
+
+function saveProgress() {
+    localStorage.setItem(storageKey, JSON.stringify(progress));
 }
-function renderSchedule() {
-  el('today-label').textContent = today.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'short' }).toUpperCase();
-  const names = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-  const monday = new Date(today);
-  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
-  el('week-strip').innerHTML = names.map((name, i) => {
-    const date = new Date(monday); date.setDate(monday.getDate() + i);
-    const offset = Math.round((date - START_DATE) / 86400000);
-    const workout = offset >= 0 && offset % 2 === 0;
-    const current = date.getTime() === today.getTime();
-    return `<div class="day-cell ${workout ? 'training' : ''} ${current ? 'today' : ''}" title="${workout ? 'Training day' : 'Recovery day'}"><b>${name}</b><i></i></div>`;
-  }).join('');
-  const weekday = today.toLocaleDateString('en-ZA', { weekday: 'long' });
-  el('session-date').textContent = `${weekday.toUpperCase()} · ${isTrainingDay ? 'TRAINING DAY' : 'RECOVERY DAY'}`;
-  el('session-title').textContent = isTrainingDay ? 'Show up for yourself.' : 'Make room to recover.';
-  if (!isTrainingDay) {
-    el('footer-status').textContent = 'Recovery is part of the plan. Your next workout is one day away.';
-  }
+
+function getCurrentWorkout() {
+    return workouts[progress.day % 4];
 }
+
+function getRemainingExercises() {
+    return getCurrentWorkout().exercises
+        .map((exercise, index) => ({
+            ...exercise,
+            index
+        }))
+        .filter(exercise => !progress.completed.includes(exercise.index));
+}
+
+function updateProgress() {
+    const total = 10;
+    const completed = progress.completed.length;
+    const percentage = Math.round((completed / total) * 100);
+
+    progressText.textContent = `${completed} of ${total} completed`;
+    progressPercent.textContent = `${percentage}%`;
+    progressFill.style.width = `${percentage}%`;
+}
+
 function render() {
-  const data = sessions[selectedSession];
-  const saved = progress[selectedSession];
-  el('morning-check').closest('.session-tab').classList.toggle('done', !!progress.morning?.done);
-  el('afternoon-check').closest('.session-tab').classList.toggle('done', !!progress.afternoon?.done);
-  el('session-count').innerHTML = `${selectedSession === 'morning' ? '01' : '02'} <small>/ 02</small>`;
-  const card = el('exercise-card');
-  if (!isTrainingDay) {
-    card.innerHTML = `<div class="rest-card"><div class="rest-icon">☾</div><span class="exercise-category">RECOVERY · RESET</span><h3>Today is yours to recover.</h3><p>Take an easy walk, stretch gently, and get ready for your next training day.</p><div class="rest-next">NEXT SESSION <b>${new Date(today.getTime() + 86400000).toLocaleDateString('en-ZA', { weekday: 'long' })}</b></div></div>`;
-    return;
-  }
-  if (index >= data.length || saved?.done) {
-    card.innerHTML = `<div class="complete-state"><div class="complete-icon">✓</div><span class="exercise-category">${selectedSession === 'morning' ? 'MORNING SESSION' : 'AFTERNOON SESSION'} · COMPLETE</span><h3>That’s in the bank.</h3><p>Nice work showing up. Take a breath, hydrate, and let the progress add up.</p><button class="again-button" id="again-button">Review session <span>↗</span></button></div>`;
-    el('again-button').addEventListener('click', () => { index = 0; set = 0; progress[selectedSession] = { index: 0, set: 0, done: false }; save(); render(); });
-    return;
-  }
-  const exercise = data[index];
-  el('exercise-category').textContent = exercise.category;
-  el('exercise-index').textContent = `${String(index + 1).padStart(2, '0')} — ${String(data.length).padStart(2, '0')}`;
-  el('exercise-art').textContent = exercise.art;
-  el('exercise-name').textContent = exercise.name;
-  el('exercise-hint').textContent = exercise.hint;
-  el('prescription-label').textContent = exercise.label;
-  el('prescription-value').innerHTML = `${exercise.value} ${exercise.unit ? `<small>${exercise.unit}</small>` : ''}`;
-  el('set-value').innerHTML = `${String(set + 1).padStart(2, '0')} <small>/ ${String(exercise.sets).padStart(2, '0')}</small>`;
-  el('set-track').innerHTML = Array.from({ length: exercise.sets }, (_, i) => `<span class="set-segment ${i < set ? 'complete' : ''}"></span>`).join('');
-  el('button-label').textContent = exercise.timed ? `Start ${exercise.value} sec hold` : (set === exercise.sets - 1 ? 'Complete exercise' : 'Complete set');
-  el('timer-line').textContent = '';
-  el('timer-line').classList.remove('active');
-  el('footer-status').textContent = selectedSession === 'morning' ? 'Easy pace between sets. Focus on clean movement.' : 'Quality over speed. Rest 45–60 seconds between sets.';
-  if (saved?.done) progress[selectedSession].done = false;
+    const cycleDay = (progress.day % 4) + 1;
+
+    dayLabel.textContent =
+        `DAY ${String(progress.day + 1).padStart(2, "0")}`;
+
+    dayCounter.textContent =
+        `${String(cycleDay).padStart(2, "0")} / 04`;
+
+    const isRestDay = cycleDay === 4;
+
+    exerciseCard.classList.add("hidden");
+    restCard.classList.add("hidden");
+    finishedCard.classList.add("hidden");
+
+    updateProgress();
+
+    if (isRestDay) {
+        workoutTitle.textContent = "Rest Day";
+        restCard.classList.remove("hidden");
+        return;
+    }
+
+    workoutTitle.textContent = getCurrentWorkout().title;
+
+    const remaining = getRemainingExercises();
+
+    if (remaining.length === 0) {
+        finishedCard.classList.remove("hidden");
+        return;
+    }
+
+    const current = remaining[0];
+
+    exerciseName.textContent = current.name;
+    exerciseDescription.textContent = current.description;
+    exerciseCategory.textContent = current.category;
+
+    exerciseNumber.textContent =
+        `${String(current.index + 1).padStart(2, "0")} / 10`;
+
+    exerciseSets.textContent = current.sets;
+    exerciseReps.textContent = current.reps;
+
+    exerciseCard.classList.remove("hidden");
 }
-function advanceSet() {
-  clearInterval(timer); timer = null;
-  const exercise = sessions[selectedSession][index];
-  set++;
-  if (set >= exercise.sets) { index++; set = 0; }
-  if (index >= sessions[selectedSession].length) progress[selectedSession] = { index, set, done: true };
-  else progress[selectedSession] = { index, set, done: false };
-  save();
-  const card = el('exercise-card');
-  card.classList.add('changing');
-  setTimeout(() => { render(); card.classList.remove('changing'); }, 160);
+
+completeButton.addEventListener("click", () => {
+    const remaining = getRemainingExercises();
+
+    if (remaining.length === 0) return;
+
+    progress.completed.push(remaining[0].index);
+
+    saveProgress();
+    render();
+});
+
+function nextDay() {
+    progress.day++;
+    progress.completed = [];
+
+    saveProgress();
+    render();
 }
-el('complete-button').addEventListener('click', () => {
-  if (!isTrainingDay) return;
-  const exercise = sessions[selectedSession][index];
-  if (exercise?.timed && !timer) {
-    secondsLeft = exercise.value;
-    el('button-label').textContent = `Hold · ${secondsLeft}s`;
-    el('timer-line').textContent = 'Stay steady. You’ve got this.';
-    el('timer-line').classList.add('active');
-    timer = setInterval(() => {
-      secondsLeft--;
-      if (secondsLeft <= 0) { advanceSet(); return; }
-      el('button-label').textContent = `Hold · ${secondsLeft}s`;
-    }, 1000);
-    return;
-  }
-  advanceSet();
-});
-el('skip-button').addEventListener('click', () => {
-  if (!isTrainingDay) return;
-  clearInterval(timer); timer = null;
-  index++; set = 0;
-  progress[selectedSession] = { index, set, done: index >= sessions[selectedSession].length };
-  save(); render();
-});
-document.querySelectorAll('.session-tab').forEach((tab) => tab.addEventListener('click', () => loadSession(tab.dataset.session)));
-el('reset-button').addEventListener('click', () => {
-  clearInterval(timer); timer = null;
-  progress[selectedSession] = null; index = 0; set = 0;
-  localStorage.setItem(storageKey, JSON.stringify(progress)); render();
-  el('toast').textContent = 'Session restarted'; el('toast').classList.add('show');
-  setTimeout(() => el('toast').classList.remove('show'), 1400);
-});
-renderSchedule();
-loadSession('morning');
+
+restButton.addEventListener("click", nextDay);
+nextDayButton.addEventListener("click", nextDay);
+
+render();

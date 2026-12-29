@@ -1,3 +1,322 @@
-:root{font-family:'DM Sans',sans-serif;color:#1c2029;background:#f3f3f7;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--ink:#1c2029;--muted:#898b96;--line:#e8e8ee;--blue:#365cf5;--blue-dark:#2347df;--green:#54a982}
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{min-width:320px;background:radial-gradient(ellipse at 80% 8%,#fbfbfd 0,#f5f5f8 40%,#efeff4 100%)}button{font:inherit}.app-shell{width:100%;max-width:480px;height:100dvh;min-height:0;margin:0 auto;padding:env(safe-area-inset-top) max(17px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(17px,env(safe-area-inset-left));display:flex;flex-direction:column;position:relative;overflow:hidden;background:#f4f4f7}.topbar{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(26,30,42,.08)}.brand{font:800 23px Manrope,sans-serif;letter-spacing:-1.8px;color:var(--ink);display:flex;align-items:center;gap:9px;text-decoration:none}.brand-period,.period{color:var(--blue)}.brand-mark{width:18px;height:20px;display:flex;align-items:flex-end;gap:3px}.brand-mark span{display:block;width:4px;border-radius:5px;background:var(--blue);transform:skew(-18deg)}.brand-mark span:nth-child(1){height:9px}.brand-mark span:nth-child(2){height:14px}.brand-mark span:nth-child(3){height:19px}.topbar-right{display:flex;align-items:center;gap:11px}.date-chip{display:flex;align-items:center;gap:7px;font-size:8px;letter-spacing:.8px;color:#676a77;font-weight:700}.live-dot{width:6px;height:6px;border-radius:100%;background:#55b58a;box-shadow:0 0 0 3px #55b58a1a}.avatar{height:31px;width:31px;border:0;border-radius:50%;background:#e5e8f5;color:#4255a2;font-weight:700;font-size:11px}.dashboard{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:11px 0 8px;overflow:hidden}.sidebar{display:contents}.sidebar>.eyebrow,.sidebar h1,.intro,.coach-note,.sidebar-foot{display:none}.week-panel{flex:none;order:1;margin:0;padding:9px 12px 8px;background:#ffffffb5;border:1px solid #fff;border-radius:13px;box-shadow:0 5px 20px #282d3a06}.panel-heading{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:8px;letter-spacing:1px}.week-note{font-size:7px;color:#a0a2ab;letter-spacing:.6px}.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:7px 0 0}.day-cell{height:32px;border:1px solid #ececf1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;color:#8a8c96}.day-cell b{font-size:8px;font-weight:600}.day-cell i{height:4px;width:4px;border-radius:4px;background:#d9dae0}.day-cell.training i{background:var(--blue)}.day-cell.today{border-color:#bfcaff;background:#f3f5ff;color:#263fa7}.day-cell.today b{font-weight:700}.week-legend{display:none}.workout-area{order:2;max-width:none;width:100%;min-height:0;display:flex;flex:1;flex-direction:column}.session-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;margin:1px 2px 8px}.session-head .eyebrow{font-size:7px;letter-spacing:1.25px}.session-head h2{font:600 19px Manrope,sans-serif;letter-spacing:-.7px;margin:6px 0 0}.session-badge{height:31px;border:1px solid #e6e7ed;background:#ffffffa1;padding:0 9px;border-radius:9px;display:flex;align-items:center;gap:7px;color:#343946;font-size:9px;font-weight:700}.session-badge small{font-size:7px;color:#a1a3ac}.badge-icon{color:var(--blue);font-size:12px}.session-switch{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.session-tab{height:47px;border:1px solid #e8e8ee;border-radius:11px;padding:0 10px;background:#ffffff91;color:#989aa4;display:flex;align-items:center;text-align:left;gap:7px;cursor:pointer;transition:.2s}.session-tab.active{background:#fff;border-color:#d6ddff;box-shadow:0 5px 15px #303b740a}.tab-icon{font-size:16px;color:#a4a6b0;width:19px;text-align:center}.session-tab.active .tab-icon{color:var(--blue)}.session-tab b,.session-tab small{display:block}.session-tab b{font-size:9px;color:#555864;font-weight:600}.session-tab.active b{color:#222634}.session-tab small{font-size:7px;color:#a1a2ac;margin-top:2px}.tab-check{margin-left:auto;width:14px;height:14px;flex:none;border:1px solid #e4e5eb;border-radius:50%;position:relative}.session-tab.done .tab-check{border-color:#62b18a;background:#62b18a}.session-tab.done .tab-check:after{content:'✓';position:absolute;inset:0;text-align:center;color:white;font-size:9px;line-height:14px}.exercise-card{flex:1;min-height:0;background:#fff;border:1px solid #fff;border-radius:17px;padding:16px 17px 13px;box-shadow:0 17px 45px #30334a10,0 3px 8px #30334a05;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:opacity .18s,transform .18s}.exercise-card.changing{opacity:.45;transform:translateY(5px)}.card-topline{display:flex;justify-content:space-between;align-items:center}.exercise-category,.exercise-index{font-size:7px;letter-spacing:1px;font-weight:700;color:#92949f}.exercise-index{letter-spacing:.5px;color:#b0b1b9}.exercise-copy{margin:auto 0 10px}.exercise-art{height:31px;width:31px;border-radius:10px;background:#f0f3ff;color:var(--blue);display:grid;place-items:center;font-size:17px;margin-bottom:9px}.exercise-copy h3{font:600 23px Manrope,sans-serif;letter-spacing:-.9px;margin:0 0 6px}.exercise-copy p{color:#8d8f99;font-size:10px;line-height:1.5;margin:0;max-width:390px}.prescription{border-top:1px solid #f0f0f3;padding-top:11px;display:flex;align-items:center;justify-content:space-between}.prescription-label{display:block;color:#a0a1aa;font-size:7px;font-weight:700;letter-spacing:1px;margin-bottom:4px}.prescription strong{font:600 20px Manrope,sans-serif;letter-spacing:-.6px}.prescription strong small{font:700 7px 'DM Sans',sans-serif;letter-spacing:.7px;color:#9b9da7}.set-counter{text-align:right}.set-track{display:flex;gap:4px;margin-top:9px}.set-segment{height:3px;background:#ededf1;border-radius:4px;flex:1}.set-segment.complete{background:var(--blue)}.card-actions{display:flex;align-items:center;gap:11px;margin-top:12px}.primary-button{height:39px;border:0;border-radius:10px;padding:0 12px 0 14px;background:var(--blue);color:white;display:flex;align-items:center;justify-content:space-between;gap:19px;font-size:9px;font-weight:700;box-shadow:0 6px 12px #365cf52a;cursor:pointer;transition:background .2s,transform .15s}.primary-button:hover{background:var(--blue-dark)}.button-arrow{font-size:14px;font-weight:400}.skip-button,.reset-button{border:0;background:transparent;color:#a2a3ac;font-size:8px;cursor:pointer;padding:7px}.skip-button:hover,.reset-button:hover{color:#565966}.timer-line{font-size:8px;color:#9698a2;position:absolute;bottom:17px;right:17px}.workout-footer{flex:none;margin:8px 3px 0;display:flex;justify-content:space-between;align-items:center;color:#9496a0;font-size:8px;min-height:17px}.workout-footer>span{display:flex;align-items:center;gap:6px}.footer-pulse{width:6px;height:6px;background:#6cba94;border-radius:50%}.reset-button{font-size:8px}.reset-button span{margin-left:2px}.bottom-bar{height:27px;flex:none;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(26,30,42,.07);font-size:7px;font-weight:700;color:#a1a3ac;letter-spacing:.8px}.bottom-bar b,.bottom-bar i{color:var(--blue);font-style:normal}.toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 38px);transform:translate(-50%,10px);opacity:0;background:#242834;color:#fff;border-radius:9px;padding:10px 15px;font-size:10px;pointer-events:none;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.rest-card,.complete-state{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.rest-icon,.complete-icon{width:39px;height:39px;border-radius:13px;background:#f0f3ff;color:var(--blue);display:grid;place-items:center;font-size:19px;margin-bottom:15px}.rest-card h3,.complete-state h3{font:600 22px Manrope,sans-serif;letter-spacing:-.8px;margin:10px 0 6px}.rest-card p,.complete-state p{color:#8d8f99;font-size:10px;line-height:1.55;margin:0;max-width:380px}.rest-next{margin-top:22px;border-top:1px solid #f0f0f3;padding-top:12px;width:100%;font-size:7px;font-weight:700;letter-spacing:1px;color:#a0a1aa;display:flex;justify-content:space-between}.rest-next b{color:#5a5d69}.complete-icon{background:#eaf7f0;color:#42a276;font-size:17px}.again-button{margin-top:19px;border:0;background:transparent;padding:0;color:var(--blue);font-size:9px;font-weight:700;cursor:pointer}.again-button span{font-size:13px;margin-left:7px}
-@media(max-height:700px){.app-shell{padding-top:env(safe-area-inset-top)}.topbar{height:47px}.dashboard{gap:6px;padding-top:7px;padding-bottom:5px}.week-panel{padding-top:7px;padding-bottom:6px}.week-strip{margin-top:5px}.day-cell{height:28px}.session-head{margin-bottom:5px}.session-head h2{font-size:17px}.session-switch{margin-bottom:5px}.session-tab{height:42px}.exercise-card{padding-top:12px;padding-bottom:10px}.exercise-copy{margin-bottom:7px}.exercise-art{height:27px;width:27px;margin-bottom:6px}.exercise-copy h3{font-size:21px}.prescription{padding-top:8px}.set-track{margin-top:7px}.card-actions{margin-top:9px}.primary-button{height:35px}.workout-footer{margin-top:5px}.bottom-bar{height:23px}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #f5f5f7;
+    --white: #ffffff;
+    --black: #171717;
+    --grey: #88888e;
+    --light-grey: #e8e8ec;
+    --blue: #2864dc;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "SF Pro Display", "Helvetica Neue", sans-serif;
+    background: var(--background);
+    color: var(--black);
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    padding: 30px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+.header-label,
+.eyebrow,
+.footer,
+.exercise-details span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: var(--grey);
+}
+
+/* WORKOUT */
+
+.workout {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eyebrow {
+    margin-bottom: 8px;
+}
+
+.top-info h1 {
+    font-size: 29px;
+    letter-spacing: -1.4px;
+    font-weight: 750;
+}
+
+.day-counter {
+    background: var(--white);
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--grey);
+}
+
+/* PROGRESS */
+
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--grey);
+    font-weight: 600;
+}
+
+.progress-track {
+    height: 4px;
+    width: 100%;
+    background: var(--light-grey);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--blue);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* EXERCISE CARD */
+
+.exercise-card,
+.rest-card,
+.finished-card {
+    width: 100%;
+    min-height: 340px;
+    padding: 25px 22px 22px;
+    background: var(--white);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 25px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.035);
+    animation: appear 0.25s ease;
+}
+
+.exercise-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category {
+    color: var(--blue);
+    background: #edf3ff;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.exercise-number {
+    color: var(--grey);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.exercise-content h2,
+.rest-card h2,
+.finished-card h2 {
+    font-size: 27px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.exercise-content p,
+.rest-card p,
+.finished-card p {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.65;
+}
+
+/* DETAILS */
+
+.exercise-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 16px 0;
+    border-top: 1px solid var(--light-grey);
+    border-bottom: 1px solid var(--light-grey);
+}
+
+.detail {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.detail strong {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* BUTTON */
+
+.complete-button {
+    width: 100%;
+    height: 52px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 17px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.complete-button span {
+    font-size: 19px;
+}
+
+.complete-button:active {
+    transform: scale(0.98);
+    background: var(--blue);
+}
+
+/* REST AND FINISHED */
+
+.rest-card,
+.finished-card {
+    min-height: 300px;
+    justify-content: center;
+}
+
+.rest-card .complete-button,
+.finished-card .complete-button {
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+}
+
+/* VISIBILITY */
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE ONLY */
+
+@media (min-width: 600px) {
+    body {
+        background: #e9e9ed;
+    }
+
+    .app {
+        display: none;
+    }
+
+    body::after {
+        content: "FORM is designed for mobile devices.";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: #777;
+    }
+}
+
+@media (max-height: 650px) {
+    .app {
+        padding-top: 15px;
+        padding-bottom: 12px;
+    }
+
+    .workout {
+        gap: 14px;
+    }
+
+    .exercise-card {
+        min-height: 300px;
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .exercise-content h2 {
+        font-size: 23px;
+    }
+}
