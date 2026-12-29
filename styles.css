@@ -1,16 +1,20 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* =========================
+   GLOBAL
+========================= */
 
 :root {
     --background: #f5f5f7;
     --white: #ffffff;
     --black: #171717;
-    --grey: #88888e;
-    --light-grey: #e8e8ec;
+    --grey: #929299;
+    --light-grey: #e9e9ed;
     --blue: #2864dc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html,
@@ -18,29 +22,42 @@ body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont,
-                 "SF Pro Display", "Helvetica Neue", sans-serif;
-    background: var(--background);
-    color: var(--black);
-    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    display: flex;
-    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Arial, sans-serif;
+
+    background: var(--background);
+    color: var(--black);
+
+    -webkit-tap-highlight-color: transparent;
 }
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   APP
+========================= */
 
 .app {
     width: 100%;
     max-width: 430px;
     height: 100dvh;
-    padding: 30px 22px 20px;
+
+    margin: 0 auto;
+    padding: 30px 22px 22px;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
 .header {
     display: flex;
@@ -48,191 +65,230 @@ body {
     justify-content: space-between;
 }
 
-.brand {
-    font-size: 23px;
+.logo {
+    font-size: 25px;
     font-weight: 800;
     letter-spacing: -1.5px;
 }
 
-.brand span {
+.logo span {
     color: var(--blue);
 }
 
-.header-label,
-.eyebrow,
-.footer,
-.exercise-details span {
+.header-subtitle {
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1.3px;
+    letter-spacing: 1px;
     color: var(--grey);
 }
 
-/* WORKOUT */
+/* =========================
+   WORKOUT CONTAINER
+========================= */
 
-.workout {
-    width: 100%;
+.workout-container {
     display: flex;
     flex-direction: column;
     gap: 25px;
+    width: 100%;
 }
 
-.top-info {
+.workout-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 }
 
 .eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--grey);
     margin-bottom: 8px;
 }
 
-.top-info h1 {
+.workout-heading h2 {
     font-size: 29px;
-    letter-spacing: -1.4px;
     font-weight: 750;
+    letter-spacing: -1.5px;
 }
 
 .day-counter {
-    background: var(--white);
     padding: 10px 13px;
+    background: var(--white);
     border-radius: 10px;
+
     font-size: 11px;
     font-weight: 650;
     color: var(--grey);
 }
 
-/* PROGRESS */
+/* =========================
+   PROGRESS
+========================= */
 
-.progress-section {
+.progress-container {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.progress-info {
+.progress-information {
     display: flex;
     justify-content: space-between;
+
     font-size: 11px;
-    color: var(--grey);
     font-weight: 600;
+    color: var(--grey);
 }
 
 .progress-track {
     height: 4px;
     width: 100%;
+
     background: var(--light-grey);
     border-radius: 20px;
     overflow: hidden;
 }
 
-.progress-fill {
+.progress-bar {
     height: 100%;
     width: 0%;
+
     background: var(--blue);
     border-radius: 20px;
+
     transition: width 0.3s ease;
 }
 
-/* EXERCISE CARD */
+/* =========================
+   CARD
+========================= */
 
-.exercise-card,
-.rest-card,
-.finished-card {
+.card {
     width: 100%;
     min-height: 340px;
-    padding: 25px 22px 22px;
+
+    padding: 25px 22px;
+
     background: var(--white);
     border-radius: 22px;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 25px;
+
     box-shadow: 0 8px 35px rgba(0, 0, 0, 0.035);
+
     animation: appear 0.25s ease;
 }
 
-.exercise-meta {
+.card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .category {
-    color: var(--blue);
-    background: #edf3ff;
     padding: 7px 10px;
+
+    background: #edf3ff;
+    color: var(--blue);
+
     border-radius: 6px;
+
     font-size: 9px;
     font-weight: 750;
     letter-spacing: 1px;
 }
 
-.exercise-number {
-    color: var(--grey);
+.exercise-count {
     font-size: 11px;
     font-weight: 600;
+    color: var(--grey);
 }
 
-.exercise-content h2,
-.rest-card h2,
-.finished-card h2 {
+/* =========================
+   EXERCISE INFORMATION
+========================= */
+
+.exercise-information h3,
+.message-card h3 {
     font-size: 27px;
-    line-height: 1.15;
-    letter-spacing: -1px;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+
     margin-bottom: 12px;
 }
 
-.exercise-content p,
-.rest-card p,
-.finished-card p {
+.exercise-information p,
+.message-card p {
     font-size: 13px;
-    color: var(--grey);
     line-height: 1.65;
+    color: var(--grey);
 }
 
-/* DETAILS */
+/* =========================
+   EXERCISE STATS
+========================= */
 
-.exercise-details {
+.exercise-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    padding: 16px 0;
+
+    padding: 17px 0;
+
     border-top: 1px solid var(--light-grey);
     border-bottom: 1px solid var(--light-grey);
 }
 
-.detail {
+.stat {
     display: flex;
     flex-direction: column;
     gap: 7px;
 }
 
-.detail strong {
+.stat span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--grey);
+}
+
+.stat strong {
     font-size: 17px;
     font-weight: 700;
 }
 
-/* BUTTON */
+/* =========================
+   BUTTON
+========================= */
 
 .complete-button {
     width: 100%;
     height: 52px;
+
+    padding: 0 17px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
     background: var(--black);
     color: var(--white);
+
     border: none;
     border-radius: 12px;
+
     font-size: 13px;
     font-weight: 650;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 17px;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.15s ease;
-}
 
-.complete-button span {
-    font-size: 19px;
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.15s ease;
 }
 
 .complete-button:active {
@@ -240,28 +296,41 @@ body {
     background: var(--blue);
 }
 
-/* REST AND FINISHED */
+.button-arrow {
+    font-size: 19px;
+}
 
-.rest-card,
-.finished-card {
+/* =========================
+   MESSAGE CARDS
+========================= */
+
+.message-card {
     min-height: 300px;
-    justify-content: center;
 }
 
-.rest-card .complete-button,
-.finished-card .complete-button {
-    margin-top: 15px;
+.message-card h3 {
+    margin-top: 5px;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 .footer {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+
     font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: var(--grey);
 }
 
-/* VISIBILITY */
+/* =========================
+   UTILITIES
+========================= */
 
 .hidden {
     display: none !important;
@@ -279,11 +348,15 @@ body {
     }
 }
 
-/* MOBILE ONLY */
+/* =========================
+   MOBILE ONLY
+========================= */
 
 @media (min-width: 600px) {
+
     body {
-        background: #e9e9ed;
+        justify-content: center;
+        align-items: center;
     }
 
     .app {
@@ -292,31 +365,39 @@ body {
 
     body::after {
         content: "FORM is designed for mobile devices.";
-        display: flex;
-        align-items: center;
-        justify-content: center;
+
+        color: var(--grey);
         font-size: 14px;
-        color: #777;
     }
 }
 
-@media (max-height: 650px) {
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-height: 700px) {
+
     .app {
         padding-top: 15px;
-        padding-bottom: 12px;
+        padding-bottom: 15px;
     }
 
-    .workout {
-        gap: 14px;
+    .workout-container {
+        gap: 16px;
     }
 
-    .exercise-card {
+    .card {
         min-height: 300px;
-        padding: 18px;
-        gap: 15px;
+        padding: 20px;
+        gap: 18px;
     }
 
-    .exercise-content h2 {
-        font-size: 23px;
+    .workout-heading h2 {
+        font-size: 25px;
+    }
+
+    .exercise-information h3,
+    .message-card h3 {
+        font-size: 24px;
     }
 }
